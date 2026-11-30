@@ -1,5 +1,5 @@
 /*
- * CCS4700 Pairing Assignment - Secure Edge Node (Pair 08 / Group 8)
+ * CCS4700 Pairing Assignment - Secure Edge Node (Group 8)
  * Authors: Sheng Jiawei (226994), Pan Ziheng (226922)
  * Application: Smart Parking Bay Monitor (ESP32 + HC-SR04)
  *

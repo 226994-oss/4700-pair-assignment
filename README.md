@@ -1,7 +1,7 @@
 # CCS4700 Pairing Assignment - Secure Edge Node (Smart Parking Bay Monitor)
 
 - **Course:** CCS4700 Embedded System Development (Universiti Putra Malaysia)
-- **Pair Number:** Pair 08 (Group 8)
+- **Group:** Group 8
 - **Members:**
   - Sheng Jiawei (226994)
   - Pan Ziheng (226922)
