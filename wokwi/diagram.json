@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "author": "CCS4700 Pair 08 - Sheng Jiawei (226994) & Pan Ziheng (226922)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -140,
+      "left": 210,
+      "attrs": { "distance": "180" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 40,
+      "left": 240,
+      "attrs": { "color": "green", "label": "FREE" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 120,
+      "left": 240,
+      "attrs": { "color": "red", "label": "OCCUPIED" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 88,
+      "left": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 168,
+      "left": 180,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:VCC", "esp:5V", "red", [ "v20", "h-120" ] ],
+    [ "ultrasonic1:GND", "esp:GND.2", "black", [ "v30", "h-100" ] ],
+    [ "ultrasonic1:TRIG", "esp:5", "orange", [ "v40", "h-80" ] ],
+    [ "ultrasonic1:ECHO", "esp:18", "blue", [ "v50", "h-60" ] ],
+    [ "esp:19", "r1:1", "green", [ "h20" ] ],
+    [ "r1:2", "ledGreen:A", "green", [] ],
+    [ "ledGreen:C", "esp:GND.2", "black", [ "v10", "h-40" ] ],
+    [ "esp:21", "r2:1", "red", [ "h20" ] ],
+    [ "r2:2", "ledRed:A", "red", [] ],
+    [ "ledRed:C", "esp:GND.2", "black", [ "v10", "h-40" ] ]
+  ],
+  "dependencies": {}
+}

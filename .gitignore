@@ -1,0 +1,5 @@
+# Keep local credentials out of git and submission archives
+firmware/secrets.h
+.env
+__pycache__/
+*.pyc

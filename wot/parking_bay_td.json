@@ -1,0 +1,100 @@
+{
+  "@context": [
+    "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "id": "urn:upm:fsktm:parking:bay01",
+  "title": "SmartParkingBay01",
+  "description": "ESP32 edge node with an HC-SR04 ultrasonic sensor that monitors parking bay occupancy and publishes over MQTT with TLS.",
+  "securityDefinitions": {
+    "basic_sc": {
+      "scheme": "basic",
+      "in": "header"
+    }
+  },
+  "security": [
+    "basic_sc"
+  ],
+  "properties": {
+    "distance": {
+      "title": "Filtered Distance",
+      "description": "Median-filtered distance from the back wall sensor to the nearest surface.",
+      "type": "number",
+      "unit": "cm",
+      "minimum": 2,
+      "maximum": 400,
+      "readOnly": true,
+      "forms": [
+        {
+          "href": "mqtts://your-cluster-id.s1.eu.hivemq.cloud:8883/upm/parking/bay01/telemetry",
+          "contentType": "application/json",
+          "op": [
+            "readproperty",
+            "observeproperty"
+          ]
+        }
+      ]
+    },
+    "occupancyStatus": {
+      "title": "Bay Occupancy Status",
+      "description": "Current parking bay state after local hysteresis and debouncing.",
+      "type": "string",
+      "enum": [
+        "FREE",
+        "OCCUPIED"
+      ],
+      "readOnly": true,
+      "forms": [
+        {
+          "href": "mqtts://your-cluster-id.s1.eu.hivemq.cloud:8883/upm/parking/bay01/status",
+          "contentType": "text/plain",
+          "op": [
+            "readproperty",
+            "observeproperty"
+          ]
+        }
+      ]
+    }
+  },
+  "actions": {
+    "recalibrate": {
+      "title": "Recalibrate Empty Baseline",
+      "description": "Triggers the edge node to re-measure the empty bay wall distance and adjust occupancy thresholds.",
+      "forms": [
+        {
+          "href": "mqtts://your-cluster-id.s1.eu.hivemq.cloud:8883/upm/parking/bay01/cmd",
+          "contentType": "application/json",
+          "op": "invokeaction"
+        }
+      ]
+    }
+  },
+  "events": {
+    "proximityWarning": {
+      "title": "Close Wall Warning",
+      "description": "Emitted when a parked vehicle comes closer than 25 cm to the sensor.",
+      "data": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string"
+          },
+          "distance_cm": {
+            "type": "number",
+            "unit": "cm"
+          },
+          "threshold_cm": {
+            "type": "number",
+            "unit": "cm"
+          }
+        }
+      },
+      "forms": [
+        {
+          "href": "mqtts://your-cluster-id.s1.eu.hivemq.cloud:8883/upm/parking/bay01/alert",
+          "contentType": "application/json",
+          "op": "subscribeevent"
+        }
+      ]
+    }
+  }
+}
