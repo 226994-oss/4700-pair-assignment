@@ -14,37 +14,36 @@
 
 - `firmware/secure_edge_node.ino` - ESP32 FreeRTOS firmware (two tasks + two queues, median filtering, hysteresis, MQTT over TLS).
 - `firmware/secrets_template.h` - Template for Wi-Fi and broker credentials (copy to `secrets.h` locally; never upload real passwords).
-- `firmware/ca_cert.h` - Public ISRG Root X1 CA certificate for verifying HiveMQ Cloud TLS.
+- `firmware/ca_cert.h` - Public DigiCert Global Root G2 CA certificate for verifying EMQX Cloud Serverless TLS.
 - `wokwi/diagram.json` and `wokwi/libraries.txt` - Wokwi circuit schematic and library dependency list.
 - `wot/parking_bay_td.json` - W3C Web of Things (WoT) Thing Description 1.1 for the parking bay node.
 - `client/client_monitor.py` - Python second client that parses `parking_bay_td.json` and subscribes over MQTT/TLS.
 
-## Quick Setup (Wokwi + HiveMQ Cloud)
+## Quick Setup (Wokwi + EMQX Cloud Serverless)
 
-1. **Create a free MQTT TLS broker account (HiveMQ Cloud Serverless):**
-   - Sign up at HiveMQ Cloud and create a free Serverless cluster.
-   - Under **Access Management**, create two accounts with separate passwords:
+1. **Create a free MQTT TLS broker deployment (EMQX Cloud Serverless):**
+   - Sign up at EMQX Cloud and deploy a free Serverless broker in Asia-Pacific (TLS port `8883` only, spend limit `$0`).
+   - Under **Access Control -> Authentication**, create two accounts with separate passwords:
      - `bay01_node` (used by the ESP32)
      - `client_viewer` (used by the Python second client or MQTT Explorer)
-   - Copy your cluster URL (e.g., `xxxx.s1.eu.hivemq.cloud`, port `8883`).
+   - Copy your broker address (e.g., `o23b2d2b.ala.asia-southeast1.emqxsl.com`, port `8883`).
 
 2. **Run the ESP32 node in Wokwi (or Arduino IDE):**
    - Open a new ESP32 Arduino project in Wokwi.
    - Paste `firmware/secure_edge_node.ino` into `sketch.ino`, `firmware/ca_cert.h` into a new tab `ca_cert.h`, and `wokwi/diagram.json` into `diagram.json`.
    - Add `PubSubClient` in `libraries.txt`.
-   - Create a local `secrets.h` tab based on `firmware/secrets_template.h` with `WIFI_SSID "Wokwi-GUEST"`, `WIFI_PASSWORD ""`, and your HiveMQ host/credentials.
+   - Create a local `secrets.h` tab based on `firmware/secrets_template.h` with `WIFI_SSID "Wokwi-GUEST"`, `WIFI_PASSWORD ""`, and your EMQX broker host and `bay01_node` credentials.
    - Start simulation and drag the HC-SR04 distance slider below `100 cm` to see the bay switch from `FREE` (Green LED) to `OCCUPIED` (Red LED), or below `25 cm` to trigger the close-wall alert.
 
 3. **Run the second client:**
-   - Update the broker host inside `wot/parking_bay_td.json` (or override it with `MQTT_HOST`).
-   - Install dependency and run:
+   - Install dependency and run (broker host and topics are read automatically from `wot/parking_bay_td.json`):
      ```bash
      pip install -r client/requirements.txt
      set MQTT_USER=client_viewer
      set MQTT_PASS=your-viewer-password
      python client/client_monitor.py
      ```
-   - Alternatively, connect with **MQTT Explorer** on port `8883` (TLS enabled) using `client_viewer` and subscribe to `upm/parking/bay01/#`.
+   - Alternatively, connect with **MQTT Explorer** or **MQTTX** on port `8883` (TLS enabled) using `client_viewer` and subscribe to `upm/parking/bay01/#`.
 
 ## Notes on Real Hardware
 

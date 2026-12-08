@@ -6,7 +6,7 @@ the broker address, port, and MQTT topics automatically, then connects over
 MQTT with TLS (port 8883) using credentials supplied via environment variables.
 
 Usage:
-    set MQTT_HOST=your-cluster-id.s1.eu.hivemq.cloud   (optional override)
+    set MQTT_HOST=o23b2d2b.ala.asia-southeast1.emqxsl.com   (optional override)
     set MQTT_USER=client_viewer
     set MQTT_PASS=your-subscriber-password
     python client_monitor.py
