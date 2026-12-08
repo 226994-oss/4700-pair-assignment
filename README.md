@@ -8,7 +8,7 @@
 - **Sensor:** HC-SR04 Ultrasonic Distance Sensor
 - **Board / Simulator:** ESP32 DevKit (Arduino framework with FreeRTOS) / Wokwi
 - **GitHub Repository:** https://github.com/226994-oss/4700-pair-assignment
-- **Wokwi Link:** (add your Wokwi project URL here after saving in Wokwi)
+- **Wokwi Simulation Link:** https://wokwi.com/projects/482822313457971201
 
 ## Project Structure
 
